@@ -286,7 +286,45 @@ $('#clearLedgerFilter').onclick=()=>{
   renderLedger();
 };
 
-function render(){renderLedger();let t=monthTx();$('#spent').textContent=m(spent());$('#saved').textContent=m(monthlyIncome());$('#recent').innerHTML=[...t].reverse().slice(0,5).map(x=>`<details class="transaction-card ledger-record" style="--transaction-color:${transactionCategoryColor(x.cat)}"><summary class="ledger-record-summary"><div class="transaction-main"><div class="transaction-heading"><b class="transaction-title">${esc(x.cat)}</b><span class="transaction-meta">${esc(x.title)} ・ ${esc(x.date||'')}</span></div><strong class="transaction-amount ${x.kind==='income'?'income':'expense'}">${x.kind==='income'?'+':'−'}${m(x.amount)}</strong></div></summary><div class="row transaction-actions"><button type="button" class="mini" data-edit-tx="${esc(x.id)}">修改</button><button type="button" class="mini" data-delete-tx="${esc(x.id)}">刪除</button></div></details>`).join('')||'<p class="hint">還沒有紀錄，從上面開始吧！</p>';
+
+function dateOnly(v){return new Date(String(v).slice(0,10)+'T00:00:00')}
+function dayDiff(a,b){return Math.ceil((dateOnly(b)-dateOnly(a))/86400000)}
+function nextFixedSalary(){
+ const rules=(db.recurring||[]).filter(r=>r.cat==='固定薪資'&&r.kind==='income'&&r.startDate);
+ const todayDate=today(), candidates=[];
+ for(const r of rules){
+  const d=Number(r.day)||Number(String(r.startDate).slice(8,10))||1;
+  let [y,mo]=todayDate.slice(0,7).split('-').map(Number);
+  for(let k=0;k<14;k++){
+   const yy=y+Math.floor((mo-1+k)/12), mm=(mo-1+k)%12+1;
+   const day=Math.min(d,new Date(yy,mm,0).getDate());
+   const date=`${yy}-${String(mm).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+   if(date>=todayDate){candidates.push({date,rule:r});break}
+  }
+ }
+ candidates.sort((x,y)=>x.date.localeCompare(y.date));
+ return candidates[0]||null;
+}
+function renderSalaryReminder(){
+ const el=$('#salaryReminder'); if(!el)return;
+ const next=nextFixedSalary();
+ if(!next){el.hidden=true;return}
+ const days=dayDiff(today(),next.date);
+ if(days<0||days>10){el.hidden=true;return}
+ el.hidden=false;
+ el.innerHTML=`<strong>💰 加油～快發薪水了！</strong><div class="salary-days">${days===0?'今天就是發薪日！':`還有 ${days} 天`}</div><p class="hint">下一次固定薪資：${next.date}<br>撐下去！快看到薪水了 🐱</p>`;
+}
+function renderPurposeGoals(){
+ const el=$('#purposeGoals');if(!el)return;
+ db.purposeGoals=Array.isArray(db.purposeGoals)?db.purposeGoals:[];
+ el.innerHTML=db.purposeGoals.map(g=>{
+  const remain=Math.max(0,Number(g.target||0)-Number(g.saved||0)), days=Math.max(0,dayDiff(today(),g.deadline)+1);
+  const daily=days>0?Math.ceil(remain/days):remain;
+  const pct=Math.min(100,Number(g.saved||0)/Math.max(1,Number(g.target||0))*100);
+  return `<div class="purpose-goal"><div class="purpose-head"><b>${esc(g.name)}</b><button class="mini" data-goal-edit="${esc(g.id)}">編輯</button><button class="mini" data-goal-delete="${esc(g.id)}">刪除</button></div><strong>${m(g.saved)} / ${m(g.target)}</strong><div class="bar green"><i style="width:${pct}%"></i></div><p class="hint">期限：${esc(g.deadline)}｜剩餘 ${m(remain)}<br>${days>0?`每日建議存 ${m(daily)}（剩 ${days} 天）`:'已到期，停止每日計算'}</p></div>`;
+ }).join('')||'<p class="hint">尚未設定目的性預算。</p>';
+}
+function render(){renderSalaryReminder();renderPurposeGoals();renderLedger();let t=monthTx();$('#spent').textContent=m(spent());$('#saved').textContent=m(monthlyIncome());$('#recent').innerHTML=[...t].reverse().slice(0,5).map(x=>`<details class="transaction-card ledger-record" style="--transaction-color:${transactionCategoryColor(x.cat)}"><summary class="ledger-record-summary"><div class="transaction-main"><div class="transaction-heading"><b class="transaction-title">${esc(x.cat)}</b><span class="transaction-meta">${esc(x.title)} ・ ${esc(x.date||'')}</span></div><strong class="transaction-amount ${x.kind==='income'?'income':'expense'}">${x.kind==='income'?'+':'−'}${m(x.amount)}</strong></div></summary><div class="row transaction-actions"><button type="button" class="mini" data-edit-tx="${esc(x.id)}">修改</button><button type="button" class="mini" data-delete-tx="${esc(x.id)}">刪除</button></div></details>`).join('')||'<p class="hint">還沒有紀錄，從上面開始吧！</p>';
 const totalOver=spent()>budget();const budgetCard=$('#budgetTotal').closest('.card');budgetCard.classList.toggle('over-budget',totalOver);$('#budgetTotal').textContent=`${m(spent())} / ${m(budget())}`;$('#budgetTotal').classList.toggle('red',totalOver);$('#totalBar').style.width=Math.min(100,spent()/Math.max(1,budget())*100)+'%';$('#totalBar').classList.toggle('over-budget-fill',totalOver);$('#budgetStatus').classList.toggle('red',totalOver);$('#budgetStatus').innerHTML=totalOver?`⚠️ <b>總預算已超支 ${m(spent()-budget())}</b><br>本月實際支出已超過分類預算總額，請留意後續支出。`:'本月實際支出 / 分類預算總額；預算是上限，省下來就是成果。';
 $('#goalView').textContent=m(db.s.goal);$('#actualView').textContent='實際存款 '+m(db.s.actual)+'／目標 '+m(db.s.goal);$('#saveBar').style.width=Math.min(100,db.s.actual/Math.max(1,db.s.goal)*100)+'%';
 $('#goalSet').value=formatNum(db.s.goal);$('#actualSet').value=formatNum(db.s.actual);$('#notify').checked=db.s.notify;
@@ -458,3 +496,29 @@ $('#assets').addEventListener('click', e => {
 });
 $('#spin').onclick=()=>{let opts=$('#places').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!opts.length){$('#result').textContent='先輸入幾間店家吧！';return}spins++;let choice=opts[Math.floor(Math.random()*opts.length)];$('#rouletteCat').textContent=Math.random()<.7?['🐈','😽','🐾'][Math.floor(Math.random()*3)]:' ';$('#wheel').style.transform=`rotate(${1440+Math.random()*720}deg)`;$('#result').textContent='今天就決定吃：'+choice;if(spins>1)alert(['大哥：還選不出來喔？','癡心：我肚子都餓了啦！','阿噗：再轉一次嘛！'][Math.floor(Math.random()*3)])};
 runMonthlyRecurring();fillCats();$('#date').value=nowLocal();$('#ledgerStart').value=ledgerRange.start;$('#ledgerEnd').value=ledgerRange.end;$$('#ledgerMonths button').forEach(b=>b.classList.toggle('active',Number(b.dataset.ledgerMonth)===Number(month().slice(5,7))));setupNumericInputs(document);numericObserver.observe(document.body,{childList:true,subtree:true});render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+// v57 theme selection is presentation-only and persists independently from accounting data.
+const themeSelect=$('#themeSelect');
+if(themeSelect){
+ const theme=localStorage.getItem('dailyMeowTheme')||'cute';
+ document.documentElement.dataset.theme=theme;themeSelect.value=theme;
+ themeSelect.addEventListener('change',()=>{document.documentElement.dataset.theme=themeSelect.value;localStorage.setItem('dailyMeowTheme',themeSelect.value)});
+}
+$('#addGoal').onclick=()=>openPurposeGoal();
+function openPurposeGoal(existing=null){
+ const g=existing||{name:'',target:0,saved:0,deadline:today()};
+ modal(`<h3>${existing?'編輯':'新增'}目的性預算</h3><label>目標名稱<input id="pgName" value="${esc(g.name)}" placeholder="例如：旅遊基金"></label><label>目標金額<input id="pgTarget" type="number" min="1" value="${g.target||''}"></label><label>目前已存金額<input id="pgSaved" type="number" min="0" value="${g.saved||0}"></label><label>存款期限<input id="pgDeadline" type="date" value="${esc(g.deadline)}"></label><button class="primary" id="pgSave">儲存目標</button>`);
+ $('#pgSave').onclick=()=>{
+  const name=$('#pgName').value.trim(),target=toNum($('#pgTarget').value),saved=toNum($('#pgSaved').value),deadline=$('#pgDeadline').value;
+  if(!name||target<=0||!deadline)return toast('請填寫名稱、目標金額及期限');
+  if(deadline<today())return toast('期限不能早於今天');
+  db.purposeGoals=Array.isArray(db.purposeGoals)?db.purposeGoals:[];
+  if(existing)Object.assign(existing,{name,target,saved,deadline});else db.purposeGoals.push({id:uid(),name,target,saved,deadline});
+  save();$('#dlg').close();render();
+ };
+}
+$('#purposeGoals').addEventListener('click',e=>{
+ const edit=e.target.closest('[data-goal-edit]'),del=e.target.closest('[data-goal-delete]');
+ if(edit){const g=db.purposeGoals.find(x=>x.id===edit.dataset.goalEdit);if(g)openPurposeGoal(g)}
+ if(del){db.purposeGoals=db.purposeGoals.filter(x=>x.id!==del.dataset.goalDelete);save();render()}
+});

@@ -20,3 +20,7 @@
 4. 從主畫面圖示開啟日常喵喵。
 
 注意：ZIP 不能直接安裝到 iPhone；必須先部署成 HTTPS 網站。此測試版資料仍儲存在該 iPhone 的 Safari／網頁 App 本機儲存空間，不會與電腦自動同步。
+
+
+## v58
+- Reworked all four visual themes so navigation, primary/secondary buttons, form controls, cards, hero panels, progress bars and modal surfaces change together.
