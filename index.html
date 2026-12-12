@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8f1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="日常喵喵"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>日常喵喵｜生活記帳</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
+<div class="app"><header><div><small> A LITTLE PAW OF HELP </small><h1>日常喵喵 ✦</h1></div><span class="cat">🐱</span></header>
+<nav><button data-tab="home" class="on">首頁</button><button data-tab="ledger">明細帳</button><button data-tab="budget">預算</button><button data-tab="happy">快樂記帳法</button><button data-tab="roulette">吃什麼</button></nav>
+<main>
+<section id="home" class="tab show"><div class="hero"><div><small>今天也慢慢來</small><h2>把日子過得<br><em>可愛又有餘裕。</em></h2><p>記下每一筆，離想要的生活近一點。</p></div><b>🐈</b></div>
+<div class="stats"><article><small>本月支出</small><strong id="spent">$0</strong></article><article><small>本月收入</small><strong id="saved">$0</strong></article></div>
+<h3>快速記一筆 ♡</h3><div class="card"><div class="row"><button class="kind active" data-kind="expense">支出</button><button class="kind" data-kind="income">收入</button></div><label>分類<select id="category"></select></label><label>金額<input id="amount" type="text" inputmode="decimal" data-numeric="1" placeholder="0"></label><label>明細<input id="title" placeholder="例如：午餐、咖啡、薪水"></label><label>日期時間<input id="date" type="datetime-local"></label><button class="primary" id="addRecord">記好了！＋</button><p id="msg" class="hint"></p></div><h3>最近紀錄</h3><div id="recent"></div></section>
+<section id="ledger" class="tab">
+  <small>INCOME & EXPENSE DETAILS</small>
+  <div class="ledger-heading-row"><h2>明細帳</h2>
+  <div class="ledger-toolbar">
+    <div class="ledger-sort-wrap">
+      <button type="button" class="secondary ledger-sort-toggle" id="ledgerSortToggle" aria-expanded="false">排序方式 ▾</button>
+      <div class="ledger-sort-menu" id="ledgerSortMenu" hidden>
+        <button type="button" data-ledger-sort="date-asc" class="active">日期：舊到新</button>
+        <button type="button" data-ledger-sort="date-desc">日期：新到舊</button>
+        <button type="button" data-ledger-sort="edited-desc">編輯日：最新在上</button>
+      </div>
+    </div>
+  </div></div>
+  <p class="hint">查看每一筆收入與支出；修改及刪除也都從這裡進行。</p>
+  <div class="card ledger-summary">
+    <div><small>收入合計</small><strong id="ledgerIncome">$0</strong></div>
+    <div><small>支出合計</small><strong id="ledgerExpense">$0</strong></div>
+    <div><small>收入筆數</small><strong id="ledgerIncomeCount">0</strong></div><div><small>支出筆數</small><strong id="ledgerExpenseCount">0</strong></div>
+  </div>
+  <div class="card ledger-filter">
+    <details class="ledger-category-range"><summary>分類查詢</summary>
+      <div id="ledgerCategoryOptions" class="ledger-category-options"></div>
+      <p class="hint">可同時勾選多個分類；未勾選時顯示所有分類。</p>
+    </details>
+    <details class="ledger-month-range"><summary>月份快捷查詢</summary>
+    <div id="ledgerMonths" class="ledger-months"><button type="button" class="secondary" data-ledger-month="1">1月</button><button type="button" class="secondary" data-ledger-month="2">2月</button><button type="button" class="secondary" data-ledger-month="3">3月</button><button type="button" class="secondary" data-ledger-month="4">4月</button><button type="button" class="secondary" data-ledger-month="5">5月</button><button type="button" class="secondary" data-ledger-month="6">6月</button><button type="button" class="secondary" data-ledger-month="7">7月</button><button type="button" class="secondary" data-ledger-month="8">8月</button><button type="button" class="secondary" data-ledger-month="9">9月</button><button type="button" class="secondary" data-ledger-month="10">10月</button><button type="button" class="secondary" data-ledger-month="11">11月</button><button type="button" class="secondary" data-ledger-month="12">12月</button></div>
+    </details>
+    <details class="ledger-custom-range"><summary>自訂日期期間</summary>
+    <div class="row realized-date-row">
+      <label>開始日期<input id="ledgerStart" type="date"></label>
+      <label>結束日期<input id="ledgerEnd" type="date"></label>
+    </div>
+    <div class="row realized-filter-actions">
+      <button type="button" class="secondary" id="applyLedgerFilter">套用期間</button>
+      <button type="button" class="secondary" id="clearLedgerFilter">回到本月</button>
+    </div>
+    </details>
+    <p class="hint" id="ledgerFilterHint">目前顯示全部紀錄</p>
+  </div>
+  <div id="ledgerRecords"></div>
+</section>
+<section id="budget" class="tab"><small>PLAN WITH KINDNESS</small><h2>預算小計畫</h2><p class="hint">預算是上限，不是一定要花完的目標。</p>
+<div class="card tinted"><small>本月實際支出 / 分類預算總額</small><strong id="budgetTotal">$0</strong><div class="bar"><i id="totalBar"></i></div><p id="budgetStatus" class="hint"></p></div>
+<h3>存款目標 🌷</h3><div class="card"><small>本月預計存下</small><strong id="goalView">$0</strong><div class="bar green"><i id="saveBar"></i></div><p id="actualView" class="hint"></p><label>每月存款目標<input id="goalSet" type="number"></label><label>本月實際存款（自行確認）<input id="actualSet" type="number"></label><label class="check"><input id="notify" type="checkbox"> 分類首次超支時跳出提醒</label><button class="primary" id="saveSettings">儲存設定</button><p class="hint">超額存款的 20% 會成為下個月一次性獎勵預算；未達目標則不給獎勵。</p></div>
+<h3>分類預算</h3><div id="categories"></div><div id="allocation" class="card tinted"></div><button class="secondary" id="newCategory">＋ 新增分類</button><h3>預算優先順序</h3><div class="card"><div class="fixed"><b>第一級｜必要固定支出</b><small>系統固定・不可挪用</small></div><div class="fixed"><b>第二級｜生活必要支出</b><small>系統固定・不可挪用</small></div><p class="hint">超支時，第三級至第五級可被挪用；順序為第五級 → 第四級 → 第三級。第一、第二級不互相挪用。</p><div id="priority"></div></div><div id="insight" class="card"></div></section>
+<section id="happy" class="tab"><small>HAPPY LOT ACCOUNTING</small><h2>快樂記帳法</h2><p class="hint">自己決定成本批次，只計算已實現損益。</p><div class="card tinted"><small id="realizedLabel">累計已實現淨損益</small><strong id="realized">$0</strong><small id="realizedPeriodHint">不抓行情、不計算未實現損益</small></div>
+<div class="card realized-filter">
+  <details class="ledger-month-range">
+    <summary>快速查詢季度</summary>
+    <div class="quarter-buttons">
+      <button type="button" class="secondary" data-quarter="1">Q1<br><small>1/1～3/31</small></button>
+      <button type="button" class="secondary" data-quarter="2">Q2<br><small>4/1～6/30</small></button>
+      <button type="button" class="secondary" data-quarter="3">Q3<br><small>7/1～9/30</small></button>
+      <button type="button" class="secondary" data-quarter="4">Q4<br><small>10/1～12/31</small></button>
+    </div>
+  </details>
+  <details class="ledger-custom-range">
+    <summary>自訂日期期間</summary>
+    <div class="row realized-date-row">
+      <label>開始日期<input id="realizedStart" type="date"></label>
+      <label>結束日期<input id="realizedEnd" type="date"></label>
+    </div>
+    <div class="row realized-filter-actions">
+      <button type="button" class="secondary" id="applyRealizedFilter">套用期間</button>
+      <button type="button" class="secondary" id="clearRealizedFilter">顯示全部</button>
+    </div>
+  </details>
+  <p class="hint" id="realizedFilterHint">目前顯示全部交易期間</p>
+</div><h3>新增交易標的</h3><div class="card"><label>商品名稱<input id="assetName" placeholder="例如：台積電"></label><label>代號（選填）<input id="assetCode" placeholder="2330"></label><button type="button" class="primary" id="createAsset">建立標的</button></div><h3>我的標的</h3><div id="assets"></div></section>
+<section id="roulette" class="tab"><small>LET THE CATS DECIDE</small><h2>今天吃什麼？</h2><p class="hint">獨立功能，不與記帳連動。</p><div class="card center"><div id="rouletteCat" class="bigcat">🐾</div><div id="wheel">喵<br>選</div><p id="result">把選擇困難交給貓咪！</p><label>店家清單（每行一間）<textarea id="places" rows="5" placeholder="巷口滷肉飯&#10;日式咖哩&#10;越南河粉"></textarea></label><button class="primary" id="spin">開始轉轉！</button><p class="hint">目前為手動清單原型；Google Maps 搜尋、定位及完整貓咪動畫列為後續階段。</p></div></section>
+</main><footer>♡ 記帳可以很簡單，生活也可以很可愛。</footer></div><dialog id="dlg"><form method="dialog" class="modal"><button class="close">×</button><div id="modalBody"></div></form></dialog><script src="app.js?v=56"></script></body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "日常喵喵｜生活記帳",
+  "short_name": "日常喵喵",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf6",
+  "theme_color": "#fff8f1",
+  "lang": "zh-TW",
+  "icons": [{"src":"apple-touch-icon.png","sizes":"180x180","type":"image/png","purpose":"any"}]
+}

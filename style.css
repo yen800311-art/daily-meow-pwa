@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');:root{--bg:#fffaf6;--ink:#574942;--muted:#a18e83;--pink:#df91a6;--green:#83b495;--line:#f0e5dd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Nunito,'Noto Sans TC',sans-serif}.app{max-width:520px;margin:auto;padding:18px 17px 30px}header{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 16px}header small,section>small{font-size:9px;letter-spacing:2px;color:#c09b8e;font-weight:900}h1{font-size:22px;margin:4px 0}h2{font-size:25px;margin:6px 0}h3{font-size:15px;margin:23px 2px 10px}.cat{font-size:35px;background:#fbe6e9;border-radius:50%;padding:8px}nav{display:flex;gap:5px;overflow:auto;padding:5px;background:#fff;border:1px solid var(--line);border-radius:15px;position:sticky;top:5px;z-index:3}nav button{flex:1;white-space:nowrap;border:0;background:transparent;padding:10px 8px;border-radius:11px;color:var(--muted);font:inherit;font-size:11px;font-weight:800}nav button.on{background:#f8e5e9;color:#b86d84}.tab{display:none;padding-top:17px}.tab.show{display:block}.hero{background:linear-gradient(125deg,#ffeadf,#f8e2e9);border-radius:23px;padding:22px;display:flex;justify-content:space-between;align-items:center;min-height:160px}.hero h2{line-height:1.3}.hero em{font-style:normal;color:#bd7188}.hero p{font-size:11px;color:#927d73}.hero b{font-size:68px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stats article,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 6px 20px #7b5b490d}.stats small,.card small{display:block;color:var(--muted);font-size:10px}.stats strong,.card>strong{display:block;font-size:23px;margin-top:5px}.card{margin:10px 0 14px}.tinted{background:linear-gradient(130deg,#f9e9e8,#f9eee0)}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.kind,.secondary{border:1px solid var(--line);background:#fff9f6;color:#987c70;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800}.kind.active{background:#f8e3e9;color:#b86d84}label{display:block;font-size:10px;font-weight:800;color:#9e8980;margin:10px 0 0}input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #eee3dc;border-radius:11px;background:#fffdfa;color:var(--ink);font:inherit;font-size:13px;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #f7dce3}.primary{width:100%;border:0;border-radius:13px;background:var(--pink);color:white;padding:12px;margin-top:13px;font:inherit;font-weight:900}.hint{color:var(--muted);font-size:10px;line-height:1.6}.bar{height:8px;background:#eadfd8;border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px}.bar.green i{background:var(--green)}.fixed{background:#f9f2ec;padding:12px;border-radius:12px;margin:7px 0}.fixed b{display:block;font-size:12px}.fixed small{color:#78977e;margin-top:3px}.category{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin:8px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s}.category:active{background:#fff9f8}.category:focus-visible{outline:2px solid #df91a6;outline-offset:2px}.category .line{display:flex;justify-content:space-between;font-size:12px;font-weight:800}.category .line small{display:inline;color:var(--muted);font-weight:500}.category .bar{height:19px}.category .category-bar{position:relative;display:flex;align-items:center;justify-content:center}.category .category-bar i{position:absolute;left:0;top:0}.category .bar-percent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1;color:#574942;text-shadow:0 1px 2px #fff,0 0 3px #fff;pointer-events:none}.red{color:#c95f70!important}.priority-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.priority-row select{width:94px;margin:0;padding:7px}.check{display:flex;align-items:center;gap:8px}.check input{width:auto;margin:0}.asset{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0}.assethead{display:flex;justify-content:space-between;font-weight:800}.muted{color:var(--muted);font-size:10px}.lot{border-top:1px dashed var(--line);padding:7px 0;display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.asset button,.mini{border:1px solid var(--line);background:#fff9f6;border-radius:10px;padding:8px;margin:8px 5px 0 0;color:#987c70;font:inherit;font-size:10px;font-weight:800}.bigcat{font-size:40px}#wheel{width:170px;height:170px;border-radius:50%;margin:15px auto;background:conic-gradient(#f5c5cf 0 60deg,#f6dfad 60deg 120deg,#b9d8c2 120deg 180deg,#d8c9e9 180deg 240deg,#f7d6b8 240deg 300deg,#c6dce8 300deg);border:8px solid white;box-shadow:0 5px 18px #9a776622;display:grid;place-content:center;text-align:center;font-weight:900;color:#b8788b;transition:transform 2s cubic-bezier(.12,.7,.12,1)}.center{text-align:center}#result{font-weight:900;color:#b8788b;min-height:22px}footer{text-align:center;color:#c2a69a;font-size:10px;padding:20px}.modal{padding:24px;width:min(420px,calc(100vw - 30px));border:0;border-radius:20px;color:var(--ink)}dialog{border:0;border-radius:20px}dialog::backdrop{background:#4b30254d}.close{float:right;border:0;border-radius:50%;background:#f8eee8;font-size:19px;color:#987c70}
+
+
+/* v12：損益金額留在標題列，刪除按鈕以整張卡片為定位基準 */
+.asset {
+  position: relative;
+}
+.assethead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-right: 42px;
+  min-height: 28px;
+}
+.asset-value {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0;
+}
+.asset button.asset-delete-x {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 3;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #b98c8c;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transform: none;
+}
+.asset button.asset-delete-x:hover {
+  background: #f8e8e8;
+  color: #b85e6a;
+}
+
+
+/* v14：刪除確認框的兩個操作按鈕統一尺寸 */
+.delete-confirm-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.delete-confirm-actions > button {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+
+/* v15：標的成本摘要與點選式沖銷批次 */
+.asset-cost-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 10px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.asset-cost-summary b {
+  color: var(--ink);
+  margin-left: 4px;
+  font-size: 13px;
+}
+#lotPicker {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+#lotPicker .lot-pick {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffaf7;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+}
+#lotPicker .lot-pick b {
+  flex: 0 0 auto;
+  color: #987c70;
+}
+#lotPicker .lot-pick.selected {
+  border-color: var(--pink);
+  background: #fcecf0;
+}
+#lotPicker .lot-pick.selected b {
+  color: #b86d84;
+}
+.allocation-summary {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8f0ec;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+#sellOK:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* v16：詳細交易損益紀錄 */
+.sale-history-card { margin:12px 0; padding:13px; border:1px solid var(--line); border-radius:14px; background:#fffaf7; }
+.sale-history-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.sale-history-grid { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px 12px; font-size:12px; }
+.sale-history-grid > span { color:var(--muted); }
+.sale-history-grid > b { text-align:right; }
+.sale-history-grid .profit,.sale-history-head .profit { color:#638c73; }
+.sale-history-grid .loss,.sale-history-head .loss { color:#c77b87; }
+.sale-batch-details { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; }
+.sale-batch-details summary { color:#987c70; font-weight:800; cursor:pointer; }
+.sale-batch-row { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid #f1e8e3; }
+.sale-batch-row:last-child { border-bottom:0; }
+
+.realized-filter { margin-top:12px; }
+.realized-filter > b { display:block; margin:10px 0; }
+.quarter-buttons { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:8px 0 16px; }
+.quarter-buttons button { min-width:0; margin:0; padding:9px 3px; line-height:1.3; }
+.quarter-buttons button small { font-size:10px; }
+.realized-date-row { gap:10px; }
+.realized-date-row label { flex:1; min-width:0; }
+.realized-date-row input { box-sizing:border-box; width:100%; min-width:0; }
+.realized-filter-actions { gap:10px; margin-top:8px; }
+.realized-filter-actions button { flex:1; margin:0; }
+
+.transaction-actions{justify-content:flex-end;gap:8px;margin-top:8px}.transaction-actions .mini{min-width:48px}
+
+.ledger-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.ledger-months button{min-height:40px;padding:7px 4px}
+.ledger-months button.active{background:#f6dfe5;color:#9b596b;border-color:#e7bdc9}
+.ledger-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ledger-summary>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ledger-summary strong{font-size:1.05rem;overflow-wrap:anywhere}
+.ledger-record{margin-bottom:10px}
+.transaction-actions{justify-content:flex-end;gap:8px;margin-top:8px}
+.transaction-actions .mini{min-width:48px}
+
+/* Transaction cards: category color is a stable visual identifier. */
+.transaction-card{border:1px solid color-mix(in srgb,var(--transaction-color) 38%,#ffffff);border-left:5px solid var(--transaction-color);border-radius:14px;background:color-mix(in srgb,var(--transaction-color) 5%,#ffffff);padding:13px 14px;margin:9px 0}
+.transaction-main{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.transaction-title{font-size:16px;line-height:1.4;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.transaction-amount{font-size:14px;white-space:nowrap;font-weight:800}
+.transaction-amount.income{color:#438c75}
+.transaction-amount.expense{color:#c56d7c}
+.transaction-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.transaction-actions{justify-content:flex-end;gap:8px;margin-top:9px}
+.transaction-actions .mini{min-width:48px}
+
+/* Ledger actions stay collapsed until the transaction row is opened. */
+.ledger-record{padding:0;overflow:hidden}
+.ledger-record-summary{display:block;list-style:none;cursor:pointer;padding:13px 14px}
+.ledger-record-summary::-webkit-details-marker{display:none}
+.ledger-record-summary::after{content:none;display:none}
+.ledger-record .transaction-actions{padding:0 14px 12px;margin-top:0}
+.ledger-record-summary:focus-visible{outline:2px solid var(--transaction-color);outline-offset:-3px;border-radius:12px}
+
+/* Compact single-line transaction rows on Home and Ledger. */
+.transaction-main{align-items:center;min-width:0;gap:8px}
+.transaction-heading{display:flex;align-items:baseline;gap:7px;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.transaction-title{font-size:14px;line-height:1.25;flex:0 0 auto}
+.transaction-meta{font-size:10px;margin-top:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.transaction-amount{font-size:13px;flex:0 0 auto}
+.ledger-record-summary{padding:10px 12px}
+.transaction-card:not(.ledger-record){padding:10px 12px;margin:7px 0}
+
+
+/* Compact ledger controls */
+.ledger-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:8px 0 10px}
+.ledger-sort-wrap{position:relative;z-index:5}
+.ledger-sort-toggle{margin:0;padding:8px 12px;font-size:13px}
+.ledger-sort-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:172px;padding:6px;background:#fff;border:1px solid var(--line,#eadfe0);border-radius:12px;box-shadow:0 8px 24px #49333b20}
+.ledger-sort-menu[hidden]{display:none}
+.ledger-sort-menu button{display:block;width:100%;margin:0;padding:10px 12px;text-align:left;border:0;background:transparent;border-radius:8px;font-size:13px}
+.ledger-sort-menu button.active{background:#f6dfe5;color:#9b596b;font-weight:700}
+.ledger-month-range{margin-top:2px}
+.ledger-month-range>summary{cursor:pointer;font-weight:700;list-style:none;padding:5px 0}
+.ledger-month-range>summary::-webkit-details-marker{display:none}
+.ledger-month-range>summary:after{content:'＋';float:right;color:var(--muted)}
+.ledger-month-range[open]>summary:after{content:'－'}
+.ledger-custom-range{margin-top:2px}
+.ledger-custom-range>summary{cursor:pointer;font-weight:700;list-style:none;padding:5px 0}
+.ledger-custom-range>summary::-webkit-details-marker{display:none}
+.ledger-custom-range>summary:after{content:'＋';float:right;color:var(--muted)}
+.ledger-custom-range[open]>summary:after{content:'－'}
+.ledger-custom-range .realized-date-row{margin-top:10px}
+
+/* Place the compact sort control beside the Ledger title. */
+.ledger-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
+.ledger-heading-row h2{margin:0;flex:1;min-width:0}
+.ledger-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:0;flex:0 0 auto}
+.ledger-sort-toggle{white-space:nowrap;padding:7px 10px;font-size:12px}
+
+/* v43: compact asset cost details and explicit realized P/L label */
+.asset-value{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.realized-profit-label{display:block;font-size:11px;font-weight:500;color:var(--muted,#777);width:100%;text-align:right}
+.asset-lot-details{margin:8px 0;padding:8px 10px;border:1px solid var(--line,#e7e2dc);border-radius:10px;background:rgba(255,255,255,.45)}
+.asset-lot-details>summary{cursor:pointer;font-size:13px;color:var(--muted,#777);list-style:none}
+.asset-lot-details>summary::-webkit-details-marker{display:none}
+.asset-lot-details>summary:after{content:'＋';float:right}
+.asset-lot-details[open]>summary:after{content:'－'}
+.asset-lot-details .lot{margin-top:8px}
+
+
+/* v48：總預算超支時的醒目警示 */
+.card.over-budget { border: 2px solid #d96e7b; background: linear-gradient(130deg,#fff0f0,#ffe6e8); box-shadow: 0 5px 18px #d96e7b26; }
+#budgetTotal.red { color: #c43f55 !important; }
+#totalBar.over-budget-fill { background: #c43f55; }
+#budgetStatus.red { color: #b83249 !important; font-weight: 900; font-size: 12px; }
+
+
+/* v52：明細帳多選分類查詢 */
+.ledger-category-range{margin-top:2px}
+.ledger-category-range>summary{cursor:pointer;font-weight:700;list-style:none;padding:5px 0}
+.ledger-category-range>summary::-webkit-details-marker{display:none}
+.ledger-category-range>summary:after{content:'＋';float:right;color:var(--muted)}
+.ledger-category-range[open]>summary:after{content:'－'}
+.ledger-category-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:10px 0 6px}
+.ledger-category-option{display:flex;align-items:center;gap:7px;margin:0;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:#fffdfa;font-size:12px;font-weight:700;color:var(--ink);min-width:0}
+.ledger-category-option input{width:16px;height:16px;margin:0;flex:0 0 auto;accent-color:var(--pink)}
+.ledger-more-toggle{display:block;width:100%;margin:12px 0 18px;text-align:center;padding:11px 14px;border-radius:12px;font-weight:900}
+
+/* Equal-sized controls in the shared transaction editor (Home and Ledger). */
+.transaction-edit-actions{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+.transaction-edit-actions>button{flex:1 1 0;width:auto;min-width:0;min-height:44px;margin:0;padding:10px 12px;display:flex;align-items:center;justify-content:center}
