@@ -591,10 +591,10 @@ footer{color:var(--muted)}
 .savings-funding-note{margin:8px 12px 10px;padding:9px 10px;border-radius:9px;background:color-mix(in srgb,var(--bg) 80%,var(--green) 12%);}
 .savings-funding-line{display:flex;justify-content:space-between;gap:12px;margin-top:5px;font-size:.92em}
 
-/* V79: prevent iOS Safari focus zoom on budget inputs and budget-edit dialogs. */
-#budget input:not([type="checkbox"]),
-#budget select,
-#budget textarea,
+/* V80: prevent iOS Safari focus zoom on all page inputs, including savings and happy-accounting pages. */
+.tab input:not([type="checkbox"]),
+.tab select,
+.tab textarea,
 #dlg input:not([type="checkbox"]),
 #dlg select,
 #dlg textarea {
