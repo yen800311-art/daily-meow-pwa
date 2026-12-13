@@ -465,7 +465,9 @@ footer{color:var(--muted)}
  .app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  #addRecord{position:fixed;z-index:20;left:17px;right:17px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 34px);max-width:486px;margin:0 auto;box-shadow:0 5px 22px #0002}
  #home #date{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;overflow:hidden;padding:9px 4px;font-size:12px;letter-spacing:-.35px;-webkit-appearance:none;appearance:none}
- #home #date::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0}
+ #home #date{text-align:center}
+ #home #date::-webkit-date-and-time-value{min-width:0;width:100%;text-align:center;margin:0 auto}
+ #home #date::-webkit-datetime-edit{text-align:center}
  #home #date::-webkit-calendar-picker-indicator{margin:0;padding:0;flex:0 0 auto}
  #home .card{overflow:hidden}
 }
@@ -473,3 +475,32 @@ footer{color:var(--muted)}
 /* V64：頁首房子按鈕，快速切回首頁 */
 .home-quick{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:25px;line-height:1;box-shadow:var(--shadow);cursor:pointer;padding:0}
 .home-quick:active{background:var(--surface-2);transform:scale(.96)}
+
+
+/* V66：iPhone 日期時間文字置中，通知設定對話框限制在可視寬度內 */
+#dlg{
+  width:calc(100vw - 32px);
+  max-width:480px;
+  max-height:calc(100vh - 40px);
+  max-height:calc(100dvh - 40px);
+  margin:auto;
+  padding:0;
+  overflow:auto;
+  box-sizing:border-box;
+}
+#dlg > .modal{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  padding:clamp(16px, 5vw, 24px);
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+#dlg #modalBody{width:100%;min-width:0;max-width:100%;}
+#dlg .notification-settings{width:100%;min-width:0;max-width:100%;}
+@media(max-width:480px){
+  #dlg{width:calc(100vw - 28px);max-width:calc(100vw - 28px);}
+  #dlg > .modal{padding:18px 16px;}
+}
