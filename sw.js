@@ -1,4 +1,4 @@
-const C='daily-meow-v74-theme-aware-calculator-base',A=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./apple-touch-icon.png','./calculator-icon.svg'];
+const C='daily-meow-v75-global-touch-date-layout',A=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./apple-touch-icon.png','./calculator-icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('daily-meow-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

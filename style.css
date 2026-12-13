@@ -545,3 +545,42 @@ footer{color:var(--muted)}
 .calculator-trigger{background:var(--surface-2)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;padding:4px!important;border-radius:12px!important;transition:background .2s,border-color .2s,transform .15s}
 .calculator-trigger img{width:100%;height:100%;object-fit:contain;border-radius:0}
 :root[data-theme="luxury"] .calculator-trigger img{filter:invert(1) brightness(1.25)}
+
+
+/* V75: prevent double-tap zoom throughout the app while preserving pan and pinch gestures. */
+*, *::before, *::after { touch-action: manipulation; }
+
+/* V75: keep paired custom date fields compact on iPhone in both Ledger and Happy Accounting. */
+.realized-date-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.realized-date-row > label {
+  display: block;
+  flex: initial;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.realized-date-row input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 3px;
+  font-size: 12px;
+  letter-spacing: -0.35px;
+  line-height: 1.3;
+  -webkit-appearance: none;
+  appearance: none;
+}
+@media (max-width: 360px) {
+  .realized-date-row { gap: 6px; }
+  .realized-date-row input[type="date"] { font-size: 11px; padding-left: 2px; padding-right: 2px; }
+}
