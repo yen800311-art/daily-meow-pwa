@@ -442,3 +442,34 @@ footer{color:var(--muted)}
 #home label {
   min-width: 0;
 }
+
+/* V63：左側抽屜選單，將頁籤、帳簿、風格與通知設定集中管理 */
+.app>header{justify-content:flex-start;align-items:center;gap:12px;padding:4px 4px 14px}
+.menu-toggle{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:23px;line-height:1;display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer}
+.app>header .brand{flex:1;min-width:0}
+.app>header .cat{flex:0 0 auto;margin-left:auto}
+.side-drawer{position:fixed;z-index:30;left:0;top:0;bottom:0;width:min(300px,84vw);padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:var(--surface);color:var(--ink);border-right:1px solid var(--line);box-shadow:12px 0 35px #0002;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto}
+.side-drawer.open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;inset:0;z-index:29;background:#17120f66}
+.drawer-backdrop[hidden]{display:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 18px;font-size:17px}
+.drawer-head button{width:36px;height:36px;border:0;border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:25px;line-height:1}
+.side-drawer nav{position:static;display:flex;flex-direction:column;gap:6px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+.side-drawer nav button{flex:none;width:100%;text-align:left;padding:13px 14px;font-size:15px}
+.drawer-settings{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.drawer-settings .theme-label{display:block;font-size:12px;white-space:normal;color:var(--muted)}
+.drawer-settings .theme-label select{width:100%;max-width:none;min-width:0;padding:11px;margin-top:6px;font-size:14px}
+.notification-menu-button{width:100%;min-height:46px;margin:4px 0 0;padding:11px 14px;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);color:var(--ink);font:inherit;font-weight:800;font-size:14px}
+/* 手機上將記錄按鈕固定在可視區底部，無須滑到表單最下方 */
+@media(max-width:600px){
+ .app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ #addRecord{position:fixed;z-index:20;left:17px;right:17px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 34px);max-width:486px;margin:0 auto;box-shadow:0 5px 22px #0002}
+ #home #date{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;overflow:hidden;padding:9px 4px;font-size:12px;letter-spacing:-.35px;-webkit-appearance:none;appearance:none}
+ #home #date::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0}
+ #home #date::-webkit-calendar-picker-indicator{margin:0;padding:0;flex:0 0 auto}
+ #home .card{overflow:hidden}
+}
+
+/* V64：頁首房子按鈕，快速切回首頁 */
+.home-quick{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:25px;line-height:1;box-shadow:var(--shadow);cursor:pointer;padding:0}
+.home-quick:active{background:var(--surface-2);transform:scale(.96)}

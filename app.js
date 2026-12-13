@@ -150,8 +150,11 @@ function openSettlementEditor(id){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function modal(html){$('#modalBody').innerHTML=html;setupNumericInputs($('#modalBody'));$('#dlg').showModal()}
 function toast(t){$('#msg').textContent=t}
-function show(tab){$$('.tab').forEach(x=>x.classList.toggle('show',x.id===tab));$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));render()}
+function closeDrawer(){const d=$('#sideDrawer'),b=$('#drawerBackdrop'),t=$('#menuToggle');if(!d)return;d.classList.remove('open');d.setAttribute('aria-hidden','true');b.hidden=true;t.setAttribute('aria-expanded','false')}
+function show(tab){$$('.tab').forEach(x=>x.classList.toggle('show',x.id===tab));$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));closeDrawer();render()}
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$('#menuToggle').onclick=()=>{const d=$('#sideDrawer'),b=$('#drawerBackdrop'),t=$('#menuToggle');d.classList.add('open');d.setAttribute('aria-hidden','false');b.hidden=false;t.setAttribute('aria-expanded','true')};
+$('#drawerClose').onclick=closeDrawer;$('#drawerBackdrop').onclick=closeDrawer;$('#homeQuick').onclick=()=>{show('home');window.scrollTo({top:0,behavior:'smooth'});};
 function setRealizedRange(start,end){
   $('#realizedStart').value=start; $('#realizedEnd').value=end;
   updateRealizedSummary();
