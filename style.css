@@ -600,3 +600,7 @@ footer{color:var(--muted)}
 #dlg textarea {
   font-size: 16px !important;
 }
+
+.settlement-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.settlement-preview-grid>div{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:var(--card-soft,rgba(128,128,128,.09))}.settlement-preview-grid span{font-size:13px;color:var(--muted)}.settlement-preview-grid b{font-size:16px}
+
+.settlement-rate-input{width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--input-bg,var(--card));color:var(--text)}

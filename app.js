@@ -26,7 +26,10 @@ db.notificationHistory=Array.isArray(db.notificationHistory)?db.notificationHist
 // stored untouched for backward compatibility, but are no longer shown as active goals.
 db.savings=db.savings&&typeof db.savings==='object'?db.savings:{settlements:[],rewardRate:20};
 db.savings.settlements=Array.isArray(db.savings.settlements)?db.savings.settlements:[];
-db.savings.rewardRate=Math.max(0,Math.min(100,Number(db.savings.rewardRate??20)));
+db.savings.rewardRate=Math.max(0,Math.min(50,Number(db.savings.rewardRate??20)));
+// Initialize monthSettings before iterating it. Older user data may not contain this field.
+db.savings.monthSettings=db.savings.monthSettings&&typeof db.savings.monthSettings==='object'&&!Array.isArray(db.savings.monthSettings)?db.savings.monthSettings:{};
+Object.entries(db.savings.monthSettings).forEach(([ym,v])=>{if(v&&typeof v==='object')v.rate=Math.max(0,Math.min(50,Number(v.rate??db.savings.rewardRate)||0));});
 db.s.rewardByMonth=db.s.rewardByMonth&&typeof db.s.rewardByMonth==='object'?db.s.rewardByMonth:{};
 // v41 資料清理：移除 v40 股票買賣同步到明細帳的紀錄，保留其他手動記帳資料。
 const stockSyncCountBefore=Array.isArray(db.tx)?db.tx.length:0;
@@ -84,6 +87,17 @@ function calculateBudgetTransfers(){
   return {transfers, categories:cats.map(c=>({...c,covered:transfers.filter(t=>t.to===c.name).reduce((sum,t)=>sum+t.amount,0)}))};
 }
 function nextMonth(){let [y,mo]=month().split('-').map(Number);let d=new Date(y,mo,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function previousMonth(ym=month()){let [y,mo]=ym.split('-').map(Number),d=new Date(y,mo-2,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function monthSavingsSettings(ym){return db.savings.monthSettings?.[ym]||{goal:Math.max(0,Number(db.s.goal)||0),rate:Math.max(0,Math.min(50,Number(db.savings.rewardRate)||0))}}
+function monthKeyNext(ym){const [y,mo]=ym.split('-').map(Number),d=new Date(y,mo,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function pendingSavingsMonth(){
+ const lastClosed=previousMonth(),settled=new Set((db.savings.settlements||[]).map(x=>x.month));
+ const recordedMonths=(db.tx||[]).filter(x=>x.kind==='expense'&&x.cat===SAVINGS_ENTRY_CATEGORY&&/^\d{4}-\d{2}/.test(String(x.date||''))).map(x=>String(x.date).slice(0,7));
+ const knownMonths=[...settled,...recordedMonths].filter(x=>/^\d{4}-\d{2}$/.test(x)&&x<=lastClosed).sort();
+ let cursor=knownMonths[0]||lastClosed;
+ while(cursor<=lastClosed){if(!settled.has(cursor))return cursor;cursor=monthKeyNext(cursor)}
+ return null;
+}
 function rewardForMonth(ym){
  const mapped=Number(db.s.rewardByMonth?.[ym]);
  if(Number.isFinite(mapped)&&Object.prototype.hasOwnProperty.call(db.s.rewardByMonth||{},ym))return Math.max(0,mapped);
@@ -123,7 +137,7 @@ function fundingDetails(f){if(!f)return '';const parts=[['超額存款',f.reserv
 function settlementDisplayDate(x){const stamp=Number(x.createdAt||x.updatedAt||0);if(stamp){const d=new Date(stamp);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}return `${x.month||''}-月底`}
 function savingsDepositRows(){return (db.savings.settlements||[]).flatMap(x=>{const date=settlementDisplayDate(x),rows=[],reserveFromExcess=Number.isFinite(Number(x.reserveFromExcess))?Number(x.reserveFromExcess):Math.max(0,Number(x.reserveDeposit||0)-Number(x.rewardReturned||0));if(Number(x.baseDeposit)>0)rows.push({id:`saving-base-${x.id}`,kind:'savingsDeposit',cat:'累積存款存入',title:`${x.month} 存款結算`,amount:Number(x.baseDeposit),date,depositType:'累積存款'});if(reserveFromExcess>0)rows.push({id:`saving-reserve-${x.id}`,kind:'savingsDeposit',cat:'超額存款存入',title:`${x.month} 存款結算`,amount:reserveFromExcess,date,depositType:'超額存款'});if(Number(x.rewardReturned)>0)rows.push({id:`saving-reward-return-${x.id}`,kind:'savingsDeposit',cat:'未使用獎勵金轉入超額存款',title:`${x.month} 獎勵金結算`,amount:Number(x.rewardReturned),date,depositType:'未使用獎勵金轉入超額存款'});return rows})}
 function saveSettlement({ym,goal,actual,rate,createdAt}){
- const target=Math.max(0,Number(goal)||0),paid=Math.max(0,Number(actual)||0),pct=Math.max(0,Math.min(100,Number(rate)||0));
+ const target=Math.max(0,Number(goal)||0),paid=Math.max(0,Number(actual)||0),pct=Math.max(0,Math.min(50,Number(rate)||0));
  const baseDeposit=Math.min(target,paid),excess=Math.max(0,paid-target),reward=Math.round(excess*pct/100);
  const rewardBudget=rewardForMonth(ym),rewardUsed=(db.tx||[]).filter(x=>x.kind==='expense'&&x.cat===REWARD_CATEGORY&&String(x.date||'').slice(0,7)===ym).reduce((sum,x)=>sum+Number(x.amount||0),0);
  const rewardReturned=Math.max(0,rewardBudget-rewardUsed),reserveFromExcess=excess-reward,reserveDeposit=reserveFromExcess+rewardReturned;
@@ -146,7 +160,9 @@ function renderSavings(){
  const current=db.savings.settlements.find(x=>x.month===month());
  $('#savingsAccumulated').textContent=m(balances.accumulated);
  $('#savingsReserve').textContent=m(balances.reserve);
- $('#savingsCurrentStatus').textContent=current?`本月已結算：實際存款 ${m(current.actual)}｜超額 ${m(Math.max(0,current.actual-current.goal))}｜下月獎勵 ${m(current.reward)}`:'本月尚未結算。新增支出分類「存款」的紀錄，金額會自動累加至本月實際存款。';
+ const pending=pendingSavingsMonth();
+ $('#savingsCurrentStatus').textContent=current?`本月已結算：實際存款 ${m(current.actual)}｜超額 ${m(Math.max(0,current.actual-current.goal))}｜下月獎勵 ${m(current.reward)}`:pending?`${pending} 尚未結算；系統會依月份順序產生結算預覽；較早月份確認後，才能處理下一個月份。`:'本月尚未結算。新增支出分類「存款」的紀錄，金額會自動累加至本月實際存款。';
+ $('#saveSettings').textContent=pending?`預覽 ${pending} 結算`:'目前沒有待結算月份';$('#saveSettings').disabled=!pending;
  $('#saveBar').style.width=Math.min(100,(current?.actual??monthlySavingsEntries())/Math.max(1,db.s.goal)*100)+'%';
  $('#goalSet').value=formatNum(db.s.goal);
  $('#actualSet').value=formatNum(monthlySavingsEntries());
@@ -496,22 +512,40 @@ $('#assets').innerHTML=db.assets.map(a=>{
 $('#notificationSettings').onclick=openNotificationSettings;
 $('#dlg').addEventListener('change',e=>{const key=e.target.dataset.notification;if(!key)return;db.notifications[key]=e.target.checked;if(key==='overBudget')db.s.notify=e.target.checked;save();});
 $('#saveSavingsSettings').onclick=()=>{
- const goal=Math.max(0,toNum($('#goalSet').value)),rate=Math.max(0,Math.min(100,toNum($('#rewardRateSet').value)));
- db.s.goal=goal;db.savings.rewardRate=rate;save();render();toast('存款目標與獎勵比例已儲存；新比例只適用於未來尚未結算的月份');
+ const goal=Math.max(0,toNum($('#goalSet').value)),rate=Math.max(0,Math.min(50,toNum($('#rewardRateSet').value)));
+ db.s.goal=goal;db.savings.rewardRate=rate;db.savings.monthSettings=db.savings.monthSettings||{};db.savings.monthSettings[month()]={goal,rate};save();render();toast('存款目標與獎勵比例已儲存；獎勵比例上限為 50%');
 };
-$('#saveSettings').onclick=()=>{
- const goal=Math.max(0,toNum($('#goalSet').value)),actual=monthlySavingsEntries(),rate=Math.max(0,Math.min(100,toNum($('#rewardRateSet').value)));
- $('#actualSet').value=formatNum(actual);
- if(!Number.isFinite(goal)||!Number.isFinite(actual)||!Number.isFinite(rate))return toast('請輸入正確的存款金額及獎勵比例');
- const prior=db.savings.settlements.find(x=>x.month===month());
- const settlementRate=prior?Number(prior.rate):rate;
- db.s.goal=goal;db.savings.rewardRate=rate;
- if(prior&&Math.abs(Number(prior.actual)-actual)<0.0001&&Math.abs(Number(prior.goal)-goal)<0.0001){save();render();return toast('本月存款沒有變更；新獎勵比例只會套用於未來尚未結算的月份');}
- const row=saveSettlement({ym:month(),goal,actual,rate:settlementRate});
- save();render();
- const excess=Math.max(0,actual-goal);
- modal(`<h3>${prior?'本月存款已重新結算':'本月存款結算完成'} ♡</h3><p>實際存款 ${m(actual)}，存款目標 ${m(goal)}。</p><p>累積存款增加：<b>${m(row.baseDeposit)}</b></p><p>超額存款備用金增加：<b>${m(row.reserveDeposit)}</b>（含未使用獎勵金 ${m(row.rewardReturned||0)}）</p><p>下月支出獎勵：<b>${m(row.reward)}</b>（${settlementRate}%）</p>${excess===0?'<p class="hint">本月未超過存款目標，因此沒有超額存款及獎勵。</p>':''}<button class="primary" value="ok">知道了</button>`);
-};
+function openMonthlySettlementPreview(ym=pendingSavingsMonth()){
+ const nextPending=pendingSavingsMonth();
+ if(!ym)return toast('目前沒有待結算月份');
+ if(ym!==nextPending)return toast(`請先完成最早未結算月份 ${nextPending}，再結算 ${ym}`);
+ if(db.savings.settlements.some(x=>x.month===ym))return toast('該月份已完成結算');
+ const settings=monthSavingsSettings(ym),goal=Math.max(0,Number(settings.goal)||0),actual=monthlySavingsEntries(ym);
+ let rate=Math.max(0,Math.min(50,Number(settings.rate)||0));
+ const rewardBudget=rewardForMonth(ym),rewardUsed=(db.tx||[]).filter(x=>x.kind==='expense'&&x.cat===REWARD_CATEGORY&&String(x.date||'').slice(0,7)===ym).reduce((sum,x)=>sum+Number(x.amount||0),0),rewardReturned=Math.max(0,rewardBudget-rewardUsed);
+ const calc=()=>{const baseDeposit=Math.min(goal,actual),excess=Math.max(0,actual-goal),reward=Math.round(excess*rate/100),reserveFromExcess=excess-reward,reserveDeposit=reserveFromExcess+rewardReturned;return {baseDeposit,excess,reward,reserveFromExcess,reserveDeposit}};
+ const previewHtml=()=>{const v=calc();return `<div class="settlement-preview-grid"><div><span>本月實際存款</span><b>${m(actual)}</b></div><div><span>存款目標</span><b>${m(goal)}</b></div><div><span>累計存款增加</span><b>${m(v.baseDeposit)}</b></div><div><span>超額存款新增</span><b>${m(v.reserveFromExcess)}</b></div><div><span>未使用獎勵金轉回</span><b>${m(rewardReturned)}</b></div><div><span>超額存款合計增加</span><b>${m(v.reserveDeposit)}</b></div><div><span>獎勵比例（0～50%）</span><input id="settlementRewardRate" class="settlement-rate-input" type="number" inputmode="numeric" min="0" max="50" step="1" value="${rate}" aria-label="獎勵比例（0～50%）"></div><div><span>下月支出獎勵</span><b id="settlementPreviewReward">${m(v.reward)}</b></div></div>`};
+ modal(`<h3>${esc(ym)} 存款結算預覽 ♡</h3><p class="hint">以下金額由 ${ym} 的「存款」明細自動加總。直接在下方「獎勵比例」欄位調整；確認後會記住這次選擇，並更新未來月份的預設比例。確認前不會變更存款餘額或下月獎勵預算。</p><div id="settlementPreviewValues">${previewHtml()}</div><p class="hint">本月獎勵金預算 ${m(rewardBudget)}，已使用 ${m(rewardUsed)}，未使用部分轉回超額存款。轉回金額不列入本月新增存款。</p><div class="row transaction-edit-actions"><button class="secondary" type="button" id="settlementPreviewLater">稍後再說</button><button class="primary" type="button" id="settlementPreviewConfirm">確認結算</button></div>`);
+ const previewValues=$('#settlementPreviewValues'),rateInput=$('#settlementRewardRate');
+ previewValues.addEventListener('input',e=>{if(e.target.id!=='settlementRewardRate')return;rate=Math.max(0,Math.min(50,toNum(e.target.value)));$('#settlementPreviewReward').textContent=m(calc().reward)});
+ rateInput.addEventListener('change',()=>{rateInput.value=String(rate);$('#settlementPreviewReward').textContent=m(calc().reward)});
+ $('#settlementPreviewLater').onclick=()=>$('#dlg').close();
+ $('#settlementPreviewConfirm').onclick=()=>{
+  if(db.savings.settlements.some(x=>x.month===ym)){ $('#dlg').close();render();return toast('該月份已完成結算，未重複入帳'); }
+  rate=Math.max(0,Math.min(50,toNum(rateInput.value)));
+  // Remember this decision as the new default and propagate it to future unsettled month snapshots.
+  db.savings.rewardRate=rate;
+  db.savings.monthSettings=db.savings.monthSettings||{};
+  db.savings.monthSettings[ym]={goal,rate};
+  const settledMonths=new Set((db.savings.settlements||[]).map(x=>x.month));
+  Object.keys(db.savings.monthSettings).forEach(key=>{if(key>ym&&!settledMonths.has(key)){const prior=db.savings.monthSettings[key]||{};db.savings.monthSettings[key]={...prior,goal:Math.max(0,Number(prior.goal??goal)||0),rate};}});
+  const row=saveSettlement({ym,goal,actual,rate});save();$('#dlg').close();render();
+  const following=pendingSavingsMonth();
+  modal(`<h3>${esc(ym)} 存款結算完成 ♡</h3><p>累計存款增加：<b>${m(row.baseDeposit)}</b></p><p>超額存款增加：<b>${m(row.reserveDeposit)}</b>（含未使用獎勵金 ${m(row.rewardReturned||0)}）</p><p>下月支出獎勵：<b>${m(row.reward)}</b>（${row.rate}%）</p><p class="hint">已將 ${row.rate}% 設為新的預設獎勵比例，未來尚未結算月份會沿用此比例。</p>${following?`<p class="hint">下一個待結算月份為 ${esc(following)}。請依序完成，才能正確計算後續月份的獎勵金。</p><div class="row transaction-edit-actions"><button class="secondary" type="button" id="settlementNextLater">稍後處理</button><button class="primary" type="button" id="settlementNextOpen">預覽 ${esc(following)} 結算</button></div>`:'<button class="primary" value="ok">知道了</button>'}`);
+  if(following){$('#settlementNextLater').onclick=()=>$('#dlg').close();$('#settlementNextOpen').onclick=()=>{$('#dlg').close();openMonthlySettlementPreview(following)}}
+ };
+}
+$('#saveSettings').onclick=()=>openMonthlySettlementPreview();
 $('#savingsHistory').addEventListener('click',e=>{const btn=e.target.closest('[data-edit-settlement]');if(btn)openSettlementEditor(btn.dataset.editSettlement)});
 $('#newCategory').onclick=()=>modal(`<h3>新增分類</h3><label>名稱<input id="cn"></label><label>每月預算<input id="cb" type="number" value="1000"></label><label>優先級<select id="cl"><option value="3">第三級</option><option value="4">第四級</option><option value="5">第五級</option></select></label><button class="primary" id="createCat">建立</button>`);
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='createCat'){let n=$('#cn').value.trim();if(!n||n===REWARD_CATEGORY||db.s.cats.some(c=>c.name===n))return;db.s.cats.push({name:n,budget:+toNum($('#cb').value)||0,level:+$('#cl').value,icon:'♡'});save();$('#dlg').close();fillCats();render()}});
@@ -661,7 +695,7 @@ $('#assets').addEventListener('click', e => {
   }
 });
 $('#spin').onclick=()=>{let opts=$('#places').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!opts.length){$('#result').textContent='先輸入幾間店家吧！';return}spins++;let choice=opts[Math.floor(Math.random()*opts.length)];$('#rouletteCat').textContent=Math.random()<.7?['🐈','😽','🐾'][Math.floor(Math.random()*3)]:' ';$('#wheel').style.transform=`rotate(${1440+Math.random()*720}deg)`;$('#result').textContent='今天就決定吃：'+choice;if(spins>1)alert(['大哥：還選不出來喔？','癡心：我肚子都餓了啦！','阿噗：再轉一次嘛！'][Math.floor(Math.random()*3)])};
-runMonthlyRecurring();fillCats();$('#date').value=nowLocal();$('#ledgerStart').value=ledgerRange.start;$('#ledgerEnd').value=ledgerRange.end;$$('#ledgerMonths button').forEach(b=>b.classList.toggle('active',Number(b.dataset.ledgerMonth)===Number(month().slice(5,7))));setupNumericInputs(document);numericObserver.observe(document.body,{childList:true,subtree:true});render();checkScheduledReminders();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+runMonthlyRecurring();fillCats();$('#date').value=nowLocal();$('#ledgerStart').value=ledgerRange.start;$('#ledgerEnd').value=ledgerRange.end;$$('#ledgerMonths button').forEach(b=>b.classList.toggle('active',Number(b.dataset.ledgerMonth)===Number(month().slice(5,7))));setupNumericInputs(document);numericObserver.observe(document.body,{childList:true,subtree:true});render();checkScheduledReminders();if(pendingSavingsMonth()){if(!$('#dlg').open)openMonthlySettlementPreview();else $('#dlg').addEventListener('close',()=>{if(pendingSavingsMonth())openMonthlySettlementPreview()},{once:true})}if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 // Each ledger stores its own visual theme. Switching ledgers never changes another ledger's theme.
 const themeSelect=$('#themeSelect'),bookSelect=$('#bookSelect');
