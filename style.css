@@ -509,3 +509,26 @@ footer{color:var(--muted)}
 @media (max-width: 600px) {
   #home #amount { font-size: 16px !important; }
 }
+
+
+/* V68：快速記帳旁的計算機與金額計算彈窗 */
+.quick-submit-row{display:flex;align-items:stretch;gap:9px;margin-top:13px}
+.quick-submit-row #addRecord{flex:1;min-width:0;margin:0;width:auto}
+.calculator-trigger{flex:0 0 52px;width:52px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink);font-size:25px;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.calculator-trigger:active{transform:scale(.96)}
+.quick-calculator{width:100%;min-width:0}
+.quick-calculator .calculator-head h3{margin:0 0 5px}
+.calculator-display{min-height:62px;padding:14px 16px;margin:14px 0;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;text-align:right;font-size:30px;font-weight:900;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:flex-end}
+.calculator-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.calculator-keys button{min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:19px;font-weight:800}
+.calculator-keys .calc-function,.calculator-keys .calc-op{background:var(--surface-2);color:var(--accent,var(--pink))}
+.calculator-keys .calc-equals{grid-column:4;grid-row:4 / span 2;background:var(--pink);color:white}
+.calculator-keys .calc-zero{grid-column:1 / span 2}
+.calculator-actions{display:flex;gap:9px;margin-top:14px}
+.calculator-actions>*{flex:1;margin:0}
+@media(max-width:600px){
+ .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .quick-submit-row{position:fixed;z-index:20;left:17px;right:17px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:486px;margin:0 auto;gap:8px}
+ .quick-submit-row #addRecord{width:auto;max-width:none;box-shadow:0 5px 22px #0002}
+ .quick-submit-row .calculator-trigger{flex-basis:54px;width:54px;box-shadow:0 5px 22px #0002}
+}

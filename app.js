@@ -215,6 +215,26 @@ $$('.kind').forEach(b=>b.onclick=()=>{
 $('#date').value=nowLocal();
 function syncSavingsEntryVisibility(){const wrap=$('#useSavingsWrap');if(wrap)wrap.hidden=kind!=='expense'}
 syncSavingsEntryVisibility();
+function openQuickCalculator(){
+ let current='0',stored=null,operator=null,replace=true;
+ const fmt=v=>{if(!Number.isFinite(v))return '錯誤';return String(Number(v.toPrecision(12)))};
+ const paint=()=>{const out=$('#calcDisplay');if(out)out.textContent=current;};
+ const calculate=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b===0?NaN:a/b):b;
+ modal(`<div class="quick-calculator"><div class="calculator-head"><h3>金額計算機</h3><p class="hint">可連續輸入多筆金額，再按「＝」計算總額。</p></div><div id="calcDisplay" class="calculator-display" aria-live="polite">0</div><div class="calculator-keys"><button type="button" data-calc="clear" class="calc-function">AC</button><button type="button" data-calc="back" class="calc-function">⌫</button><button type="button" data-calc="op" data-value="÷" class="calc-op">÷</button><button type="button" data-calc="op" data-value="×" class="calc-op">×</button><button type="button" data-calc="digit" data-value="7">7</button><button type="button" data-calc="digit" data-value="8">8</button><button type="button" data-calc="digit" data-value="9">9</button><button type="button" data-calc="op" data-value="−" class="calc-op">−</button><button type="button" data-calc="digit" data-value="4">4</button><button type="button" data-calc="digit" data-value="5">5</button><button type="button" data-calc="digit" data-value="6">6</button><button type="button" data-calc="op" data-value="+" class="calc-op">+</button><button type="button" data-calc="digit" data-value="1">1</button><button type="button" data-calc="digit" data-value="2">2</button><button type="button" data-calc="digit" data-value="3">3</button><button type="button" data-calc="equals" class="calc-equals">＝</button><button type="button" data-calc="digit" data-value="0" class="calc-zero">0</button><button type="button" data-calc="dot">.</button></div><div class="calculator-actions"><button type="button" class="secondary" id="calcCancel">取消</button><button type="button" class="primary" id="calcApply">帶入金額</button></div></div>`);
+ const keys=$('#modalBody .calculator-keys');
+ keys.addEventListener('click',e=>{const b=e.target.closest('button[data-calc]');if(!b)return;const action=b.dataset.calc,val=b.dataset.value;
+  if(action==='clear'){current='0';stored=null;operator=null;replace=true;}
+  else if(action==='digit'){current=replace?val:(current==='0'?val:current+val);replace=false;}
+  else if(action==='dot'){if(replace){current='0.';replace=false}else if(!current.includes('.'))current+='.';}
+  else if(action==='back'){current=replace?'0':(current.length>1?current.slice(0,-1):'0');}
+  else if(action==='op'){const n=Number(current);if(operator&&stored!==null&&!replace){const result=calculate(stored,n,operator);current=fmt(result);stored=Number(current);}else stored=n;operator=val;replace=true;}
+  else if(action==='equals'){if(operator&&stored!==null){current=fmt(calculate(stored,Number(current),operator));stored=null;operator=null;replace=true;}}
+  paint();
+ });
+ $('#calcCancel').onclick=()=>$('#dlg').close();
+ $('#calcApply').onclick=()=>{const n=Number(current);if(!Number.isFinite(n)||n<0){toast('計算結果無效，請重新輸入');return}$('#amount').value=fmt(n);$('#dlg').close();$('#amount').focus({preventScroll:true});};
+}
+$('#openCalculator').onclick=openQuickCalculator;
 $('#addRecord').onclick=()=>{let title=$('#title').value.trim(),amount=toNum($('#amount').value);if(amount<=0)return toast('請輸入正確金額');let cat=$('#category').value||'其他';const dateValue=$('#date').value||nowLocal();const recurring=['固定支出','固定薪資'].includes(cat);let recurringId=null;if(recurring){db.recurring=Array.isArray(db.recurring)?db.recurring:[];recurringId=uid();db.recurring.push({id:recurringId,title,amount,kind,cat,startDate:dateValue,day:Number(dateValue.slice(8,10))||1});}const tx={id:uid(),title,amount,kind,cat,date:dateValue,createdAt:Date.now(),...(recurring?{recurringId,recurringMonth:dateValue.slice(0,7)}:{})};if(kind==='expense'&&$('#useSavings').checked)tx.usesSavings=true;db.tx.push(tx);if(tx.usesSavings)rebuildSavingsFunding();save();$('#title').value=$('#amount').value='';$('#date').value=nowLocal();$('#useSavings').checked=false;toast(recurring?'已記錄，之後每月會自動帶入！♡':'記好了！♡');if(kind==='expense')checkOver(cat);render()};
 
 
