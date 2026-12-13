@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="加減乘除計算機圖示">
+  <g fill="none" stroke="#686868" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 4.5V59.5M4.5 32H59.5" stroke-width="2.8"/>
+    <path d="M16 12.5V23.5M10.5 18H21.5" stroke-width="3.2"/>
+    <path d="M42.5 18H53.5" stroke-width="3.2"/>
+    <path d="M11.5 42.5L20.5 51.5M20.5 42.5L11.5 51.5" stroke-width="3.2"/>
+    <path d="M43 47H53" stroke-width="3.2"/>
+    <circle cx="48" cy="41.5" r="1.5" fill="#686868" stroke="none"/>
+    <circle cx="48" cy="52.5" r="1.5" fill="#686868" stroke="none"/>
+  </g>
+</svg>

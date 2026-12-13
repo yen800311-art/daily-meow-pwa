@@ -516,6 +516,8 @@ footer{color:var(--muted)}
 .quick-submit-row #addRecord{flex:1;min-width:0;margin:0;width:auto}
 .calculator-trigger{flex:0 0 52px;width:52px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink);font-size:25px;font-weight:800;display:grid;place-items:center;cursor:pointer}
 .calculator-trigger:active{transform:scale(.96)}
+.calculator-trigger{padding:3px;overflow:hidden}
+.calculator-trigger img{display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
 .quick-calculator{width:100%;min-width:0}
 .quick-calculator .calculator-head h3{margin:0 0 5px}
 .calculator-display{min-height:62px;padding:14px 16px;margin:14px 0;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;text-align:right;font-size:30px;font-weight:900;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:flex-end}
@@ -532,3 +534,14 @@ footer{color:var(--muted)}
  .quick-submit-row #addRecord{position:static;left:auto;right:auto;bottom:auto;z-index:auto;width:auto;max-width:none;box-shadow:0 5px 22px #0002}
  .quick-submit-row .calculator-trigger{flex-basis:54px;width:54px;box-shadow:0 5px 22px #0002}
 }
+
+/* V70: calculator equation display and prevent iOS double-tap zoom on keypad */
+.calculator-display-wrap{width:100%;min-width:0}
+.calculator-display-wrap .calculator-display{margin-bottom:3px}
+.calculator-expression{min-height:20px;padding:2px 5px 0;text-align:right;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.calculator-keys button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* V74: calculator icon sits on a theme-aware surface for clear contrast */
+.calculator-trigger{background:var(--surface-2)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;padding:4px!important;border-radius:12px!important;transition:background .2s,border-color .2s,transform .15s}
+.calculator-trigger img{width:100%;height:100%;object-fit:contain;border-radius:0}
+:root[data-theme="luxury"] .calculator-trigger img{filter:invert(1) brightness(1.25)}
