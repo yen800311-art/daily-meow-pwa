@@ -164,8 +164,8 @@
 .transaction-actions{justify-content:flex-end;gap:8px;margin-top:8px}
 .transaction-actions .mini{min-width:48px}
 
-/* Transaction cards: category color is a stable visual identifier. */
-.transaction-card{border:1px solid color-mix(in srgb,var(--transaction-color) 38%,#ffffff);border-left:5px solid var(--transaction-color);border-radius:14px;background:color-mix(in srgb,var(--transaction-color) 5%,#ffffff);padding:13px 14px;margin:9px 0}
+/* Transaction rows follow the active visual theme, not category-specific colors. */
+.transaction-card{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:var(--radius,14px);background:var(--surface);color:var(--ink);padding:13px 14px;margin:9px 0;box-shadow:var(--shadow,none)}
 .transaction-main{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .transaction-title{font-size:16px;line-height:1.4;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
 .transaction-amount{font-size:14px;white-space:nowrap;font-weight:800}
@@ -181,7 +181,7 @@
 .ledger-record-summary::-webkit-details-marker{display:none}
 .ledger-record-summary::after{content:none;display:none}
 .ledger-record .transaction-actions{padding:0 14px 12px;margin-top:0}
-.ledger-record-summary:focus-visible{outline:2px solid var(--transaction-color);outline-offset:-3px;border-radius:12px}
+.ledger-record-summary:focus-visible{outline:2px solid var(--pink);outline-offset:-3px;border-radius:var(--radius,12px)}
 
 /* Compact single-line transaction rows on Home and Ledger. */
 .transaction-main{align-items:center;min-width:0;gap:8px}
@@ -263,7 +263,7 @@
 :root[data-theme="minimal"] .card,:root[data-theme="minimal"] .stats article{box-shadow:none;border-radius:10px}
 .header-tools{display:flex;align-items:center;gap:10px}
 .theme-label{margin:0;font-size:11px;white-space:nowrap}
-.theme-label select{margin-top:3px;padding:6px 8px;font-size:12px}
+.theme-label select{margin-top:3px;padding:6px 8px;font-size:12px}.book-label select{min-width:104px;max-width:150px}
 .salary-reminder{background:linear-gradient(120deg,#fff0d9,#ffe7e8);border-color:#f3d6c7}
 .salary-reminder strong{font-size:17px}
 .salary-days{font-size:26px;font-weight:900;color:var(--pink);margin-top:8px}
@@ -284,7 +284,7 @@ input,select,textarea{font-size:14px}
 .hint{font-size:11px}
 .category .line{font-size:13px}
 .category .bar-percent{font-size:11px}
-@media(max-width:380px){.header-tools{gap:5px}.theme-label{font-size:10px}.theme-label select{max-width:94px}}
+@media(max-width:380px){.header-tools{gap:5px}.theme-label{font-size:10px}.theme-label select{max-width:94px}.book-label select{min-width:82px}}
 
 /* v58: complete visual theme systems. Each theme styles controls, surfaces, navigation and accents. */
 :root[data-theme="cute"]{
@@ -337,3 +337,43 @@ footer{color:var(--muted)}
 :root[data-theme="minimal"] .hero{border-radius:4px;box-shadow:none}
 :root[data-theme="minimal"] .primary{border-radius:5px;box-shadow:none}
 :root[data-theme="minimal"] .card,:root[data-theme="minimal"] .stats article,:root[data-theme="minimal"] .category{box-shadow:none}
+
+/* v59: ledger and recent transaction colors are controlled by the selected theme. */
+:root[data-theme="luxury"] .transaction-card{background:var(--surface);border-color:var(--line)}
+:root[data-theme="minimal"] .transaction-card{box-shadow:none;border-radius:6px}
+
+/* Centralized notification settings entry and modal rows. */
+.quick-entry-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 2px 4px}
+.quick-entry-heading h3{margin:0}
+.gear-button{width:38px;height:38px;min-width:38px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 3px 12px #0000000a;flex:0 0 38px}
+.notification-settings h3{margin:0 0 6px;font-size:18px}
+.notification-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.notification-copy{display:block;min-width:0;flex:1;color:var(--ink)}
+.notification-copy b{display:block;font-size:13px;color:var(--ink)}
+.notification-copy small{display:block;font-size:11px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:3px}
+.notification-row input[type="checkbox"]{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--pink)}
+
+/* v59 savings manager */
+.savings-balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.savings-balance-grid>div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 72%,var(--green) 8%)}
+.savings-balance-grid small{display:block;color:var(--muted)}
+.savings-balance-grid strong{display:block;font-size:22px;margin:5px 0;overflow-wrap:anywhere}
+.savings-total-line{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.savings-history-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.savings-history-details>summary{font-weight:700;cursor:pointer}
+.savings-history-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.savings-history-row>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.savings-history-row small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.savings-out{font-size:11px;color:var(--pink);font-weight:700;white-space:nowrap}
+.savings-use-option{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 85%,var(--green) 10%)}
+.savings-use-option input{width:18px;height:18px;flex:0 0 auto;margin:0}
+.savings-funding-note{margin:8px 0 0;padding:7px 9px;border-radius:8px;background:color-mix(in srgb,var(--bg) 80%,var(--green) 12%)}
+@media(max-width:420px){.savings-balance-grid{grid-template-columns:1fr}}
+
+
+/* v59 savings2: centered total-budget percentage and paired savings actions */
+.total-budget-bar{height:20px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.total-budget-bar>i{position:absolute;left:0;top:0;z-index:0}
+.total-budget-bar>.bar-percent{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;line-height:1;color:var(--ink);text-shadow:0 1px 2px #fff,0 0 4px #fff;pointer-events:none}
+.savings-action-row{display:flex;gap:10px;align-items:stretch;margin-top:13px}
+.savings-action-row>button{flex:1 1 0;width:auto;min-width:0;margin:0;min-height:46px;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
