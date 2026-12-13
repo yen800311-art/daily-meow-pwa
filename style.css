@@ -529,6 +529,6 @@ footer{color:var(--muted)}
 @media(max-width:600px){
  .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  .quick-submit-row{position:fixed;z-index:20;left:17px;right:17px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:486px;margin:0 auto;gap:8px}
- .quick-submit-row #addRecord{width:auto;max-width:none;box-shadow:0 5px 22px #0002}
+ .quick-submit-row #addRecord{position:static;left:auto;right:auto;bottom:auto;z-index:auto;width:auto;max-width:none;box-shadow:0 5px 22px #0002}
  .quick-submit-row .calculator-trigger{flex-basis:54px;width:54px;box-shadow:0 5px 22px #0002}
 }
