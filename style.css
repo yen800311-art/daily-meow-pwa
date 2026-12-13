@@ -377,3 +377,68 @@ footer{color:var(--muted)}
 .total-budget-bar>.bar-percent{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;line-height:1;color:var(--ink);text-shadow:0 1px 2px #fff,0 0 4px #fff;pointer-events:none}
 .savings-action-row{display:flex;gap:10px;align-items:stretch;margin-top:13px}
 .savings-action-row>button{flex:1 1 0;width:auto;min-width:0;margin:0;min-height:46px;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
+
+/* V62：手機版首頁表頭、區塊間距與日期時間欄位修正 */
+@media (max-width: 480px) {
+  header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 10px;
+  }
+  header > div:first-child {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  .header-tools {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .header-tools .theme-label {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .header-tools .theme-label select {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .header-tools .cat {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+  }
+}
+
+#home.tab.show {
+  padding-top: 14px;
+}
+#home .stats {
+  margin-top: 0;
+}
+#home .quick-entry-heading {
+  margin-top: 14px;
+}
+#home .card {
+  min-width: 0;
+}
+#home #date {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-left: 8px;
+  padding-right: 8px;
+  font-size: 13px;
+}
+#home label {
+  min-width: 0;
+}
