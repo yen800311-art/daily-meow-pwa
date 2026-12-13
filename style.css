@@ -504,3 +504,8 @@ footer{color:var(--muted)}
   #dlg{width:calc(100vw - 28px);max-width:calc(100vw - 28px);}
   #dlg > .modal{padding:18px 16px;}
 }
+
+/* V67：避免 iOS Safari 點擊金額欄位時因字級小於 16px 自動放大 */
+@media (max-width: 600px) {
+  #home #amount { font-size: 16px !important; }
+}
